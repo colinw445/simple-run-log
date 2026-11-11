@@ -35,7 +35,7 @@ def main():
         print("1. Log a run")
         print("2. Quit")
 
-        choice = input("Pick an option: ")
+        choice = input("Pick an option: ").strip()
 
         if choice == "1":
             log_run()
