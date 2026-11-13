@@ -31,22 +31,37 @@ def log_run():
         print("Saved. Your pace was", pace_minutes, "minutes and", pace_seconds, "seconds per mile.")
 
 
+def show_runs():
+    all_runs = runs.get_runs()
+    print("Date         Distance   Minutes   Pace")
+    for row in all_runs:
+        pace_minutes, pace_seconds = split_pace(float(row[3]))
+        # keep the seconds two digits so the column lines up
+        seconds_text = str(pace_seconds)
+        if pace_seconds < 10:
+            seconds_text = "0" + seconds_text
+        print(row[0], "  ", row[1], "mi   ", row[2], "min   ", str(pace_minutes) + ":" + seconds_text)
+
+
 def main():
     print("Welcome to the run tracker!")
 
     while True:
         print()
         print("1. Log a run")
-        print("2. Quit")
+        print("2. Show past runs")
+        print("3. Quit")
 
         choice = input("Pick an option: ")
 
         if choice == "1":
             log_run()
         elif choice == "2":
+            show_runs()
+        elif choice == "3":
             break
         else:
-            print("pick 1 or 2")
+            print("pick 1 to 3")
 
 
 if __name__ == "__main__":
