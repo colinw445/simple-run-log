@@ -1,10 +1,7 @@
 # main.py
 # The run tracker. This is the file you run.
 
-import csv
-from pathlib import Path
-
-FILE_NAME = "runs.csv"
+import runs
 
 
 def split_pace(pace):
@@ -25,17 +22,7 @@ def log_run():
 
     # minutes divided by miles gives pace, so a smaller pace is faster
     pace = minutes / distance
-
-    # the header only goes in when the file is brand new
-    path = Path(FILE_NAME)
-    if not path.exists():
-        with open(path, "a", newline="") as file:
-            writer = csv.writer(file)
-            writer.writerow(["date", "distance", "minutes", "pace"])
-
-    with open(path, "a", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow([day, round(distance, 2), round(minutes, 2), round(pace, 3)])
+    runs.save_run(day, distance, minutes, pace)
 
     pace_minutes, pace_seconds = split_pace(pace)
     if pace_seconds == 1:
