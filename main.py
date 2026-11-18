@@ -33,6 +33,10 @@ def log_run():
 
 def show_runs():
     all_runs = runs.get_runs()
+    if len(all_runs) == 0:
+        print("No runs saved yet.")
+        return
+
     print("Date         Distance   Minutes   Pace")
     for row in all_runs:
         pace_minutes, pace_seconds = split_pace(float(row[3]))
