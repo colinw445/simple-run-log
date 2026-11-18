@@ -1,6 +1,8 @@
 # main.py
 # The run tracker. This is the file you run.
 
+from datetime import datetime
+
 import runs
 
 
@@ -17,8 +19,24 @@ def split_pace(pace):
 
 def log_run():
     day = input("Date of the run (YYYY-MM-DD): ")
-    distance = float(input("Distance in miles: "))
-    minutes = float(input("Time in minutes: "))
+
+    # check the date is in the right shape before saving it
+    try:
+        datetime.strptime(day, "%Y-%m-%d")
+    except ValueError:
+        print("bad date, use YYYY-MM-DD")
+        return
+
+    try:
+        distance = float(input("Distance in miles: "))
+        minutes = float(input("Time in minutes: "))
+    except ValueError:
+        print("not a number, try again")
+        return
+
+    if distance <= 0:
+        print("distance must be more than 0")
+        return
 
     # minutes divided by miles gives pace, so a smaller pace is faster
     pace = minutes / distance
