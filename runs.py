@@ -5,6 +5,7 @@ import csv
 from pathlib import Path
 
 FILE_NAME = "runs.csv"
+HEADER = ["date", "distance", "minutes", "pace"]
 
 
 def get_runs():
@@ -30,13 +31,14 @@ def get_runs():
 
 
 def save_run(day, distance, minutes, pace):
-    # The header only goes in once, when the file is brand new.
+    # A missing file needs the header, and so does one that got made but is
+    # still empty, otherwise the first run ends up sitting where the header goes.
     path = Path(FILE_NAME)
-    brand_new = not path.exists()
+    needs_header = not path.exists() or path.stat().st_size == 0
 
     with open(path, "a", newline="") as file:
         writer = csv.writer(file)
-        if brand_new:
-            writer.writerow(["date", "distance", "minutes", "pace"])
+        if needs_header:
+            writer.writerow(HEADER)
         # round the numbers so the file stays easy to read
         writer.writerow([day, round(distance, 2), round(minutes, 2), round(pace, 3)])
