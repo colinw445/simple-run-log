@@ -1,7 +1,8 @@
 # runs.py
-# This file handles saving and loading runs.
+# This file handles saving and loading runs, plus the weekly total.
 
 import csv
+from datetime import datetime, date
 from pathlib import Path
 
 FILE_NAME = "runs.csv"
@@ -42,3 +43,18 @@ def save_run(day, distance, minutes, pace):
             writer.writerow(HEADER)
         # round the numbers so the file stays easy to read
         writer.writerow([day, round(distance, 2), round(minutes, 2), round(pace, 3)])
+
+
+def weekly_total():
+    # Add up the miles run in the last 7 days.
+    today = date.today()
+    total = 0.0
+
+    for row in get_runs():
+        day = datetime.strptime(row[0], "%Y-%m-%d").date()
+        # how many days ago was this run?
+        days_ago = (today - the_date).days
+        if 0 <= days_ago < 7:
+            total = total + float(row[1])
+
+    return total

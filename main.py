@@ -65,6 +65,11 @@ def show_runs():
         print(row[0], "  ", row[1], "mi   ", row[2], "min   ", str(pace_minutes) + ":" + seconds_text)
 
 
+def show_weekly():
+    total = runs.weekly_total()
+    print("Miles in the last 7 days:", round(total, 2))
+
+
 def main():
     print("Welcome to the run tracker!")
 
@@ -72,7 +77,8 @@ def main():
         print()
         print("1. Log a run")
         print("2. Show past runs")
-        print("3. Quit")
+        print("3. Weekly total")
+        print("4. Quit")
 
         choice = input("Pick an option: ").strip()
 
@@ -81,9 +87,11 @@ def main():
         elif choice == "2":
             show_runs()
         elif choice == "3":
+            show_weekly()
+        elif choice == "4":
             break
         else:
-            print("pick 1 to 3")
+            print("pick 1 to 4")
 
 
 if __name__ == "__main__":
