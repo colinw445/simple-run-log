@@ -49,7 +49,11 @@ def weekly_total():
     total = 0.0
 
     for row in get_runs():
-        day = datetime.strptime(row[0], "%Y-%m-%d").date()
+        try:
+            the_date = datetime.strptime(row[0], "%Y-%m-%d").date()
+        except ValueError:
+            # bad date in the file, just leave this row out
+            continue
         # how many days ago was this run?
         days_ago = (today - the_date).days
         if 0 <= days_ago < 7:
