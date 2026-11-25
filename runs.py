@@ -1,11 +1,12 @@
 # runs.py
-# This file handles saving and loading runs, plus the weekly total.
+# This file handles saving and loading runs, plus the weekly total and goal.
 
 import csv
 from datetime import datetime, date
 from pathlib import Path
 
 FILE_NAME = "runs.csv"
+GOAL_FILE = "goal.txt"
 
 
 def get_runs():
@@ -60,3 +61,18 @@ def weekly_total():
             total = total + float(row[1])
 
     return total
+
+
+def get_goal():
+    # The weekly goal is just a number saved in a text file.
+    path = Path(GOAL_FILE)
+    if not path.exists():
+        return 0.0
+    text = path.read_text().strip()
+    if text == "":
+        return 0.0
+    return float(text)
+
+
+def save_goal(miles):
+    Path(GOAL_FILE).write_text(str(miles))
