@@ -1,5 +1,6 @@
 # main.py
 # The run tracker. This is the file you run.
+# It shows a menu and calls the functions in runs.py to do the real work.
 
 from datetime import datetime
 
@@ -67,7 +68,28 @@ def show_runs():
 
 def show_weekly():
     total = runs.weekly_total()
+    goal = runs.get_goal()
+
     print("Miles in the last 7 days:", round(total, 2))
+
+    if goal > 0:
+        print("Your weekly goal is", goal, "miles.")
+        if total >= goal:
+            print("Nice, you hit your goal!")
+        else:
+            print("You still need", round(goal - total, 2), "miles.")
+    else:
+        print("You haven't set a weekly goal yet.")
+
+
+def set_goal():
+    try:
+        miles = float(input("Weekly goal in miles: "))
+    except ValueError:
+        print("not a number")
+        return
+    runs.save_goal(miles)
+    print("Goal saved.")
 
 
 def main():
@@ -77,8 +99,9 @@ def main():
         print()
         print("1. Log a run")
         print("2. Show past runs")
-        print("3. Weekly total")
-        print("4. Quit")
+        print("3. Weekly total and goal")
+        print("4. Set weekly goal")
+        print("5. Quit")
 
         choice = input("Pick an option: ")
 
@@ -89,9 +112,11 @@ def main():
         elif choice == "3":
             show_weekly()
         elif choice == "4":
+            set_goal()
+        elif choice == "5":
             break
         else:
-            print("pick 1 to 4")
+            print("pick 1 to 5")
 
 
 if __name__ == "__main__":
