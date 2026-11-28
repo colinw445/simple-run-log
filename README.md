@@ -106,7 +106,7 @@ The weekly numbers only count runs from the last 7 days, so a run dated further 
 
 ## Demo
 
-Video walkthrough: [Watch the demo](https://youtu.be/VIDEO_ID)
+Video walkthrough: [Watch the demo](run-tracker-demo.mp4)
 
 ## Roadmap
 
