@@ -12,7 +12,6 @@ GOAL_FILE = "goal.txt"
 def get_runs():
     # If the file isn't there yet, return an empty list so the rest still works.
     runs = []
-    # print("loading", FILE_NAME)
     path = Path(FILE_NAME)
     if not path.exists():
         return runs
@@ -71,7 +70,11 @@ def get_goal():
     text = path.read_text().strip()
     if text == "":
         return 0.0
-    return float(text)
+    # if someone typed into goal.txt by hand it might not be a number
+    try:
+        return float(text)
+    except ValueError:
+        return 0.0
 
 
 def save_goal(miles):

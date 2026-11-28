@@ -39,6 +39,10 @@ def log_run():
         print("distance must be more than 0")
         return
 
+    if minutes <= 0:
+        print("time must be more than 0")
+        return
+
     # minutes divided by miles gives pace, so a smaller pace is faster
     pace = minutes / distance
     runs.save_run(day, distance, minutes, pace)
