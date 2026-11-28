@@ -3,6 +3,7 @@
 # It shows a menu and calls the functions in runs.py to do the real work.
 
 from datetime import datetime
+import math
 
 import runs
 
@@ -41,6 +42,11 @@ def log_run():
         minutes = float(input("Time in minutes: "))
     except ValueError:
         print("not a number, try again")
+        return
+
+    # nan and inf are floats, so they get past the check above
+    if not math.isfinite(distance) or not math.isfinite(minutes):
+        print("bad number, try again")
         return
 
     if distance <= 0:
@@ -103,6 +109,9 @@ def set_goal():
         miles = float(input("Weekly goal in miles: "))
     except ValueError:
         print("not a number")
+        return
+    if not math.isfinite(miles):
+        print("bad number")
         return
     if miles <= 0:
         print("the goal has to be more than 0")
