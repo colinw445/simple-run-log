@@ -18,6 +18,14 @@ def split_pace(pace):
     return minutes, seconds
 
 
+def show_number(text):
+    # 31.0 should print as 31, but 30.5 has to stay 30.5
+    value = float(text)
+    if value == int(value):
+        return str(int(value))
+    return str(round(value, 2))
+
+
 def log_run():
     day = input("Date of the run (YYYY-MM-DD): ")
 
@@ -67,21 +75,21 @@ def show_runs():
         seconds_text = str(pace_seconds)
         if pace_seconds < 10:
             seconds_text = "0" + seconds_text
-        print(row[0], "  ", row[1], "mi   ", row[2], "min   ", str(pace_minutes) + ":" + seconds_text)
+        print(row[0], "  ", show_number(row[1]), "mi   ", show_number(row[2]), "min   ", str(pace_minutes) + ":" + seconds_text)
 
 
 def show_weekly():
     total = runs.weekly_total()
     goal = runs.get_goal()
 
-    print("Miles in the last 7 days:", round(total, 2))
+    print("Miles in the last 7 days:", show_number(str(round(total, 2))))
 
     if goal > 0:
-        print("Your weekly goal is", goal, "miles.")
+        print("Your weekly goal is", show_number(str(goal)), "miles.")
         if total >= goal:
             print("Nice, you hit your goal!")
         else:
-            print("You still need", round(goal - total, 2), "miles.")
+            print("You still need", show_number(str(round(goal - total, 2))), "miles.")
     else:
         print("You haven't set a weekly goal yet.")
 
@@ -92,6 +100,9 @@ def set_goal():
     except ValueError:
         print("not a number")
         return
+    if miles <= 0:
+        print("the goal has to be more than 0")
+        return
     runs.save_goal(miles)
     print("Goal saved.")
 
@@ -100,27 +111,32 @@ def main():
     print("Welcome to the run tracker!")
 
     while True:
-        print()
-        print("1. Log a run")
-        print("2. Show past runs")
-        print("3. Weekly total and goal")
-        print("4. Set weekly goal")
-        print("5. Quit")
+        try:
+            print()
+            print("1. Log a run")
+            print("2. Show past runs")
+            print("3. Weekly total and goal")
+            print("4. Set weekly goal")
+            print("5. Quit")
 
-        choice = input("Pick an option: ")
+            choice = input("Pick an option: ")
 
-        if choice == "1":
-            log_run()
-        elif choice == "2":
-            show_runs()
-        elif choice == "3":
-            show_weekly()
-        elif choice == "4":
-            set_goal()
-        elif choice == "5":
+            if choice == "1":
+                log_run()
+            elif choice == "2":
+                show_runs()
+            elif choice == "3":
+                show_weekly()
+            elif choice == "4":
+                set_goal()
+            elif choice == "5":
+                break
+            else:
+                print("pick 1 to 5")
+        # ctrl+d and ctrl+c should exit instead of dumping a traceback
+        except (EOFError, KeyboardInterrupt):
+            print()
             break
-        else:
-            print("pick 1 to 5")
 
 
 if __name__ == "__main__":

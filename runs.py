@@ -24,10 +24,22 @@ def get_runs():
             if first_row:
                 first_row = False
                 continue
-            # skip anything that doesn't look like a full run row
-            if len(row) == 4:
+            # skip anything that doesn't look like a full run row, including
+            # rows someone typed into the file by hand with a bad number
+            if len(row) == 4 and all_numbers(row):
                 runs.append(row)
     return runs
+
+
+def all_numbers(row):
+    # distance, minutes and pace all have to be numbers we can work with
+    try:
+        float(row[1])
+        float(row[2])
+        float(row[3])
+    except ValueError:
+        return False
+    return True
 
 
 def save_run(day, distance, minutes, pace):
