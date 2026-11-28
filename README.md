@@ -101,9 +101,18 @@ The weekly numbers only count runs from the last 7 days, so a run dated further 
 
 ## Roadmap
 
+First version:
+
 - [x] ask for a run, show the pace, and save it to a csv
 - [x] show past runs and weekly totals
+- [x] not crash when you type something dumb
+
+Schedule feature (the extra one, on the `weekly-goal` branch before it was merged):
+
 - [x] let the user set a weekly mileage goal
+
+Later:
+
 - [ ] add simple charts for distance and pace
 - [ ] add commands to edit or delete an old run
 
