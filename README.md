@@ -28,6 +28,11 @@ The editable diagram source is in [cs193.drawio](cs193.drawio). The [Eisenhower 
 - storing stuff in a csv
 - using github as the source control
 
+## Files
+
+- `main.py` is the file you run, it shows the menu
+- `runs.py` has the functions for the csv file, the weekly total, and the goal
+
 ## Setup
 
 You only need Python 3. Nothing else has to be installed, it uses the standard library.
