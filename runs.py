@@ -55,7 +55,6 @@ def save_run(day, distance, minutes, pace):
 
 
 def weekly_total():
-    # Add up the miles run in the last 7 days.
     today = date.today()
     total = 0.0
 

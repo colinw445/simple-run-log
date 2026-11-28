@@ -8,7 +8,7 @@ import runs
 
 
 def split_pace(pace):
-    # turn a pace like 8.86 into 8 minutes and 51 seconds
+    # turn a pace like 8.8 into 8 minutes and 48 seconds
     minutes = int(pace)
     seconds = round((pace - minutes) * 60)
     # rounding can push it to 60, so carry it into the minutes
@@ -59,7 +59,10 @@ def log_run():
     if pace_seconds == 1:
         print("Saved. Your pace was", pace_minutes, "minutes and 1 second per mile.")
     else:
-        print("Saved. Your pace was", pace_minutes, "minutes and", pace_seconds, "seconds per mile.")
+        print(
+            "Saved. Your pace was", pace_minutes, "minutes and",
+            pace_seconds, "seconds per mile.",
+        )
 
 
 def show_runs():
@@ -75,7 +78,8 @@ def show_runs():
         seconds_text = str(pace_seconds)
         if pace_seconds < 10:
             seconds_text = "0" + seconds_text
-        print(row[0], "  ", show_number(row[1]), "mi   ", show_number(row[2]), "min   ", str(pace_minutes) + ":" + seconds_text)
+        print(row[0], "  ", show_number(row[1]), "mi   ",
+              show_number(row[2]), "min   ", str(pace_minutes) + ":" + seconds_text)
 
 
 def show_weekly():
