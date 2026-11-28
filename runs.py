@@ -19,16 +19,25 @@ def get_runs():
 
     with open(path, "r", newline="") as file:
         reader = csv.reader(file)
-        first_row = True
         for row in reader:
-            # the very first row is the header, so skip it
-            if first_row:
-                first_row = False
+            # skip the header, and anything else that isn't a full run row
+            if row == HEADER:
                 continue
-            # skip anything that doesn't look like a full run row
-            if len(row) == 4:
+            # also skip rows someone typed into the file by hand with a bad number
+            if len(row) == 4 and all_numbers(row):
                 runs.append(row)
     return runs
+
+
+def all_numbers(row):
+    # distance, minutes and pace all have to be numbers we can work with
+    try:
+        float(row[1])
+        float(row[2])
+        float(row[3])
+    except ValueError:
+        return False
+    return True
 
 
 def save_run(day, distance, minutes, pace):

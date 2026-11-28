@@ -86,7 +86,7 @@ Saved. Your pace was 8 minutes and 51 seconds per mile.
 5. Quit
 Pick an option: 3
 Miles in the last 7 days: 3.5
-Your weekly goal is 10.0 miles.
+Your weekly goal is 10 miles.
 You still need 6.5 miles.
 
 1. Log a run
