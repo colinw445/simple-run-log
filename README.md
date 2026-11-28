@@ -83,8 +83,10 @@ Pick an option: 5
 
 ## Roadmap
 
+- [x] ask for a run, show the pace, and save it to a csv
+- [x] show past runs and weekly totals
+- [x] let the user set a weekly mileage goal
 - [ ] add simple charts for distance and pace
-- [ ] let the user set a weekly mileage goal
 - [ ] add commands to edit or delete an old run
 
 ## Author
